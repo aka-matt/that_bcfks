@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.thatbcfks.ui.MainWindowController"
+      spacing="10">
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+    </padding>
+
+    <!-- Title -->
+    <VBox spacing="2">
+        <Label text="BCFKS Analyzer" styleClass="title"/>
+        <Label text="Analyze BCFKS files and verify FIPS compliance" styleClass="title"/>
+    </VBox>
+
+    <!-- File Selection -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="Select BCFKS File" onAction="#selectFile" styleClass="button-primary"/>
+        <TextField fx:id="filePathField" editable="false" prefWidth="400" styleClass="file-path-field"/>
+    </HBox>
+
+    <!-- Result Area -->
+    <TextArea fx:id="resultArea" editable="false" wrapText="true" prefRowCount="20" styleClass="result-area"/>
+
+    <!-- Password and Actions -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Password:"/>
+        <PasswordField fx:id="passwordField" prefWidth="200" styleClass="password-field"/>
+        <Button text="Analyze" onAction="#analyze" styleClass="button-primary"/>
+    </HBox>
+
+    <!-- Export -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Export:"/>
+        <ComboBox fx:id="exportFormatCombo" prefWidth="100" styleClass="combo-box"/>
+        <Button text="Export Report" onAction="#exportReport" styleClass="button-secondary"/>
+    </HBox>
+
+    <!-- Status Bar -->
+    <Label fx:id="statusLabel" text="🟡 Waiting for file selection" styleClass="status-label"/>
+</VBox>
